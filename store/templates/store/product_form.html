@@ -1,0 +1,56 @@
+{% extends "store/base.html" %}
+
+{% block title %}{% if form.instance.pk %}Редактировать{% else %}Добавить{% endif %} товар{% endblock %}
+
+{% block content %}
+<h1>{% if form.instance.pk %}Редактировать товар{% else %}Добавить товар{% endif %}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    
+    {% if form.errors %}
+    <div class="error">
+        <h3>Ошибки:</h3>
+        <ul>
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    
+    <div>
+        <label for="id_name">Название:</label>
+        {{ form.name }}
+    </div>
+    
+    <div>
+        <label for="id_description">Описание:</label>
+        {{ form.description }}
+    </div>
+    
+    <div>
+        <label for="id_price">Цена:</label>
+        {{ form.price }}
+    </div>
+    
+    <div>
+        <label for="id_category">Категория:</label>
+        {{ form.category }}
+    </div>
+    
+    <div>
+        <label for="id_is_published">Опубликовано:</label>
+        {{ form.is_published }}
+    </div>
+    
+    <button type="submit">Сохранить</button>
+</form>
+
+<a href="{% url 'product_list' %}">Отмена</a>
+{% endblock %}

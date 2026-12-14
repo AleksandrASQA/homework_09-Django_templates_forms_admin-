@@ -1,0 +1,15 @@
+{% extends "store/base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ product.name }}</h1>
+<p>{{ product.description }}</p>
+<p><strong>Цена:</strong> {{ product.price }} руб.</p>
+<p><strong>Категория:</strong> {{ product.category.name }}</p>
+<p><strong>Опубликовано:</strong> {% if product.is_published %}Да{% else %}Нет{% endif %}</p>
+<p><strong>Дата создания:</strong> {{ product.created_at|date:"d.m.Y H:i" }}</p>
+
+<a href="{% url 'product_edit' product.pk %}">Редактировать</a>
+<a href="{% url 'product_list' %}">Назад к списку</a>
+{% endblock %}
